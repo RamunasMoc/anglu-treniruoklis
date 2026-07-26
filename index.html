@@ -212,6 +212,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     transition: border-color 0.2s;
   }
   .answer-input:focus { border-color: var(--accent); }
+  textarea.auto-resize { overflow: hidden; resize: none; min-height: 36px; }
   .answer-input.correct { border-color: var(--success); background: var(--success-glow); }
   .answer-input.wrong { border-color: var(--error); background: var(--error-glow); }
 
@@ -362,11 +363,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       <div id="gem-verbForms-row" style="display:none;"><label style="font-size:0.78rem;color:var(--text-muted);">Trys formos (pvz. go / went / gone)</label><input id="gem-verbForms" class="answer-input" style="width:100%;margin-top:3px;" placeholder="base / past / past participle"></div>
       <div><label style="font-size:0.78rem;color:var(--text-muted);">Angliškas žodis</label><input id="gem-en" class="answer-input" style="width:100%;margin-top:3px;"></div>
       <div><label style="font-size:0.78rem;color:var(--text-muted);">Transkripcija</label><input id="gem-transcription" class="answer-input" style="width:100%;margin-top:3px;"></div>
-      <div><label style="font-size:0.78rem;color:var(--text-muted);">Lietuviškas vertimas</label><textarea id="gem-lt" class="answer-input" style="width:100%;margin-top:3px;height:64px;resize:vertical;"></textarea></div>
+      <div><label style="font-size:0.78rem;color:var(--text-muted);">Lietuviškas vertimas</label><textarea id="gem-lt" class="answer-input auto-resize" style="width:100%;margin-top:3px;"></textarea></div>
       <div><label style="font-size:0.78rem;color:var(--text-muted);">Senas vertimas (ltOld)</label><input id="gem-ltOld" class="answer-input" style="width:100%;margin-top:3px;"></div>
-      <div><label style="font-size:0.78rem;color:var(--text-muted);">Pavyzdys (EN)</label><textarea id="gem-example" class="answer-input" style="width:100%;margin-top:3px;height:52px;resize:vertical;"></textarea></div>
-      <div><label style="font-size:0.78rem;color:var(--text-muted);">Pavyzdžio vertimas (LT)</label><textarea id="gem-exampleTrans" class="answer-input" style="width:100%;margin-top:3px;height:52px;resize:vertical;"></textarea></div>
-      <div><label style="font-size:0.78rem;color:var(--text-muted);">Paaiškinimas</label><textarea id="gem-explanation" class="answer-input" style="width:100%;margin-top:3px;height:52px;resize:vertical;"></textarea></div>
+      <div><label style="font-size:0.78rem;color:var(--text-muted);">Pavyzdys (EN)</label><textarea id="gem-example" class="answer-input auto-resize" style="width:100%;margin-top:3px;"></textarea></div>
+      <div><label style="font-size:0.78rem;color:var(--text-muted);">Pavyzdžio vertimas (LT)</label><textarea id="gem-exampleTrans" class="answer-input auto-resize" style="width:100%;margin-top:3px;"></textarea></div>
+      <div><label style="font-size:0.78rem;color:var(--text-muted);">Paaiškinimas</label><textarea id="gem-explanation" class="answer-input auto-resize" style="width:100%;margin-top:3px;"></textarea></div>
     </div>
     <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
       <button type="button" class="btn btn-primary" style="flex:1;" onclick="gemSave()">💾 Išsaugoti</button>
@@ -554,11 +555,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           <div id="ef-verbForms-row" style="display:none;"><label style="font-size:0.78rem;color:var(--text-muted);">Trys formos (pvz. go / went / gone)</label><input id="ef-verbForms" class="answer-input" style="width:100%;margin-top:3px;" placeholder="base / past / past participle"></div>
           <div><label style="font-size:0.78rem;color:var(--text-muted);">Angliškas žodis</label><input id="ef-en" class="answer-input" style="width:100%;margin-top:3px;" placeholder="English word"></div>
           <div><label style="font-size:0.78rem;color:var(--text-muted);">Transkripcija</label><input id="ef-transcription" class="answer-input" style="width:100%;margin-top:3px;" placeholder="/trænˈskrɪpʃən/"></div>
-          <div><label style="font-size:0.78rem;color:var(--text-muted);">Lietuviškas vertimas</label><textarea id="ef-lt" class="answer-input" style="width:100%;margin-top:3px;height:64px;resize:vertical;" placeholder="vertimas; reikšmė"></textarea></div>
+          <div><label style="font-size:0.78rem;color:var(--text-muted);">Lietuviškas vertimas</label><textarea id="ef-lt" class="answer-input auto-resize" style="width:100%;margin-top:3px;" placeholder="vertimas; reikšmė"></textarea></div>
           <div><label style="font-size:0.78rem;color:var(--text-muted);">Senas vertimas (ltOld)</label><input id="ef-ltOld" class="answer-input" style="width:100%;margin-top:3px;"></div>
-          <div><label style="font-size:0.78rem;color:var(--text-muted);">Pavyzdys (EN)</label><textarea id="ef-example" class="answer-input" style="width:100%;margin-top:3px;height:52px;resize:vertical;" placeholder="Example sentence."></textarea></div>
-          <div><label style="font-size:0.78rem;color:var(--text-muted);">Pavyzdžio vertimas (LT)</label><textarea id="ef-exampleTrans" class="answer-input" style="width:100%;margin-top:3px;height:52px;resize:vertical;" placeholder="Pavyzdžio sakinys."></textarea></div>
-          <div><label style="font-size:0.78rem;color:var(--text-muted);">Paaiškinimas</label><textarea id="ef-explanation" class="answer-input" style="width:100%;margin-top:3px;height:52px;resize:vertical;"></textarea></div>
+          <div><label style="font-size:0.78rem;color:var(--text-muted);">Pavyzdys (EN)</label><textarea id="ef-example" class="answer-input auto-resize" style="width:100%;margin-top:3px;" placeholder="Example sentence."></textarea></div>
+          <div><label style="font-size:0.78rem;color:var(--text-muted);">Pavyzdžio vertimas (LT)</label><textarea id="ef-exampleTrans" class="answer-input auto-resize" style="width:100%;margin-top:3px;" placeholder="Pavyzdžio sakinys."></textarea></div>
+          <div><label style="font-size:0.78rem;color:var(--text-muted);">Paaiškinimas</label><textarea id="ef-explanation" class="answer-input auto-resize" style="width:100%;margin-top:3px;"></textarea></div>
         </div>
         <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" style="flex:1;" onclick="editorSave()">💾 Išsaugoti</button>
@@ -1180,6 +1181,62 @@ function setWordTypeBtns(prefix, typesStr) {
   if (row) row.style.display = active.has('irregular') ? 'block' : 'none';
 }
 
+// ── Auto-resize textareas ──
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
+}
+function autoResizeAll() {
+  document.querySelectorAll('textarea.auto-resize').forEach(autoResize);
+}
+document.addEventListener('input', e => { if (e.target.classList.contains('auto-resize')) autoResize(e.target); });
+
+// ── Free AI helper: tries models in order, remembers the one that works ──
+const _FREE_MODELS = [
+  'openrouter/free',
+  'google/gemma-4-31b-it:free',
+  'openai/gpt-oss-20b:free',
+  'google/gemma-4-26b-a4b-it:free',
+  'nvidia/nemotron-3-super-120b-a12b:free',
+  'inclusionai/ling-3.0-flash:free',
+  'nvidia/nemotron-3-nano-30b-a3b:free',
+  'nvidia/nemotron-nano-9b-v2:free',
+];
+let _workingModel = (() => {
+  const saved = localStorage.getItem('orFreeModel');
+  // Discard cached model if it's not in current list
+  return saved && _FREE_MODELS.includes(saved) ? saved : null;
+})();
+
+async function callFreeAI(apiKey, messages, maxTokens) {
+  const order = _workingModel
+    ? [_workingModel, ..._FREE_MODELS.filter(m => m !== _workingModel)]
+    : _FREE_MODELS;
+  for (const model of order) {
+    try {
+      const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+        body: JSON.stringify({ model, max_tokens: maxTokens || 200, temperature: 0, messages })
+      });
+      if (!resp.ok) {
+        const e = await resp.json().catch(() => ({}));
+        console.warn('callFreeAI', model, resp.status, e?.error?.message);
+        continue;
+      }
+      const data = await resp.json();
+      const text = data.choices?.[0]?.message?.content;
+      if (!text) { console.warn('callFreeAI empty response:', model); continue; }
+      if (_workingModel !== model) {
+        _workingModel = model;
+        localStorage.setItem('orFreeModel', model);
+      }
+      return text;
+    } catch(err) { console.warn('callFreeAI exception:', model, err.message); continue; }
+  }
+  return null;
+}
+
 async function refineWordTypeAI(w) {
   const apiKey = localStorage.getItem('claudeApiKey') || '';
   if (!apiKey || !w || !w.en) return;
@@ -1188,20 +1245,11 @@ async function refineWordTypeAI(w) {
   w._aiTyped = true;
 
   try {
-    const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
-      body: JSON.stringify({
-        model: 'meta-llama/llama-3.1-8b-instruct',
-        max_tokens: 20,
-        temperature: 0,
-        messages: [{ role: 'user', content: `Grammatical type(s) of English word "${w.en}". Reply ONLY comma-separated from: noun,verb,irregular,adjective,phrase,other. Use "irregular" ONLY if the verb past tense is NOT formed by adding -ed (e.g. go→went, take→took). Regular verbs like investigate→investigated must NOT get "irregular". If irregular, also include "verb". Prefixes (co-, counter-, un-…) and suffixes/endings (-ment, -tion, -ly…) must get "other". Example: "verb,irregular"` }]
-      })
-    });
-    if (!resp.ok) return;
-    const data = await resp.json();
-    const raw = (data.choices?.[0]?.message?.content || '').toLowerCase();
-    const valid = raw.split(',').map(s => s.trim()).filter(s => WORD_TYPES.includes(s));
+    const raw = (await callFreeAI(apiKey, [
+      { role: 'system', content: 'Output only the answer. No explanation.' },
+      { role: 'user', content: `Grammatical type(s) of English word "${w.en}". Reply ONLY comma-separated from: noun,verb,irregular,adjective,phrase,other. Use "irregular" ONLY if the verb past tense is NOT formed by adding -ed (e.g. go→went, take→took). Regular verbs like investigate→investigated must NOT get "irregular". If irregular, also include "verb". Prefixes (co-, counter-, un-…) and suffixes/endings (-ment, -tion, -ly…) must get "other". Example: "verb,irregular"` }
+    ], 40) || '').toLowerCase();
+    const valid = WORD_TYPES.filter(t => new RegExp('\\b' + t + '\\b').test(raw));
     if (!valid.length) return;
     const newType = valid.join(',');
     const wasIrregular = wordTypesFromString(w.wordType || '').includes('irregular');
@@ -1325,19 +1373,13 @@ async function fetchVerbForms(w) {
   // Only use the base (first) word if multi-word
   const baseVerb = w.en.split(/\s+/)[0];
   try {
-    const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
-      body: JSON.stringify({
-        model: 'meta-llama/llama-3.1-8b-instruct',
-        max_tokens: 20,
-        temperature: 0,
-        messages: [{ role: 'user', content: `Give three forms of English verb "${baseVerb}": base / past-simple / past-participle. Reply ONLY those three words separated by " / ". Examples: "go / went / gone", "take / took / taken". If regular (e.g. investigate / investigated / investigated), still reply the same format.` }]
-      })
-    });
-    if (!resp.ok) return;
-    const data = await resp.json();
-    const raw = (data.choices?.[0]?.message?.content || '').trim();
+    const rawFull = (await callFreeAI(apiKey, [
+      { role: 'system', content: 'Output only the answer. No explanation.' },
+      { role: 'user', content: `Give three forms of English verb "${baseVerb}": base / past-simple / past-participle. Reply ONLY those three words separated by " / ". Examples: "go / went / gone", "take / took / taken".` }
+    ], 40) || '').trim();
+    // Extract "word / word / word" pattern in case model outputs extra text
+    const fmatch = rawFull.match(/\b\w+\s*\/\s*\w+\s*\/\s*\w+/);
+    const raw = fmatch ? fmatch[0] : rawFull;
     if (!raw || !raw.includes('/')) return;
     const parts = raw.split('/').map(s => s.trim());
     if (!verbFormsAreValid(w, parts)) {
@@ -1358,6 +1400,15 @@ function selectTypeFilter(type) {
   document.querySelectorAll('.type-filter-btn').forEach(b =>
     b.classList.toggle('selected', b.dataset.type === type));
   updateGameFilterCount();
+
+  // If a test is active and the current word doesn't match the new filter, skip to next matching word
+  const gameScreen = document.getElementById('screen-game');
+  if (gameScreen && gameScreen.classList.contains('active') && !answered) {
+    const w = queue && queue[currentIdx] !== undefined ? words[queue[currentIdx]] : null;
+    if (w && !wordMatchesFilter(w)) {
+      renderQuestion();
+    }
+  }
 }
 
 function updateGameFilterCount() {
@@ -1414,21 +1465,12 @@ async function bulkSetTypes() {
 
     if (useAI) {
       try {
-        const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
-          body: JSON.stringify({
-            model: 'meta-llama/llama-3.1-8b-instruct',
-            max_tokens: 20, temperature: 0,
-            messages: [{ role: 'user', content: `Grammatical type(s) of English word "${w.en}". Reply ONLY comma-separated from: noun,verb,irregular,adjective,phrase,other. Use "irregular" ONLY if the verb past tense is NOT formed by adding -ed (e.g. go→went, take→took). Regular verbs like investigate→investigated must NOT get "irregular". If irregular, also include "verb". E.g. "verb,irregular"` }]
-          })
-        });
-        if (resp.ok) {
-          const data = await resp.json();
-          const raw = (data.choices?.[0]?.message?.content || '').toLowerCase();
-          const valid = raw.split(',').map(s => s.trim()).filter(s => WORD_TYPES.includes(s));
-          if (valid.length) { w.wordType = valid.join(','); w._aiTyped = true; }
-        }
+        const raw = (await callFreeAI(apiKey, [
+          { role: 'system', content: 'Output only the answer. No explanation.' },
+          { role: 'user', content: `Grammatical type(s) of English word "${w.en}". Reply ONLY comma-separated from: noun,verb,irregular,adjective,phrase,other. Use "irregular" ONLY if the verb past tense is NOT formed by adding -ed (e.g. go→went, take→took). Regular verbs like investigate→investigated must NOT get "irregular". If irregular, also include "verb". E.g. "verb,irregular"` }
+        ], 40) || '').toLowerCase();
+        const valid = WORD_TYPES.filter(t => new RegExp('\\b' + t + '\\b').test(raw));
+        if (valid.length) { w.wordType = valid.join(','); w._aiTyped = true; }
       } catch {}
     }
 
@@ -2150,61 +2192,100 @@ async function claudeAutofill(prefix) {
   btn.disabled = true;
   btn.textContent = '⏳ Kraunama…';
 
-  const prompt = `Fill in the following fields for the English word "${enWord}". Reply ONLY with a JSON object with these exact keys: wordType, verbForms, transcription, lt, ltOld, example, exampleTrans, explanation.
+  const prompt = `Fill in the following fields for the English word "${enWord}". Reply ONLY with a JSON object with these exact keys: wordType, verbForms, transcription, lt, ltOld, explanation.
 - wordType: comma-separated list of applicable types from: noun, verb, irregular, adjective, phrase, other — a word can have multiple (e.g. "noun,verb"); "irregular" means irregular verb (also include "verb")
 - verbForms: if irregular verb, three forms as "base / past / past-participle" (e.g. "go / went / gone"); otherwise empty string
 - transcription: IPA pronunciation (e.g. /wɜːrd/)
 - lt: Lithuanian translation(s), semicolon-separated if multiple meanings
 - ltOld: alternative/archaic Lithuanian translation (if none, empty string)
-- example: one short example sentence in English using the word
-- exampleTrans: Lithuanian translation of the example sentence
 - explanation: brief English definition or usage note (1-2 sentences)
 
 Reply with only the JSON, no markdown fences.`;
 
   try {
-    const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + apiKey,
-      },
-      body: JSON.stringify({
-        model: 'meta-llama/llama-3.1-8b-instruct',
-        max_tokens: 512,
-        temperature: 0.2,
-        messages: [{ role: 'user', content: prompt }]
-      })
-    });
-
-    if (!resp.ok) {
-      const err = await resp.json().catch(() => ({}));
-      const msg = err.error && err.error.message ? err.error.message : 'HTTP ' + resp.status;
-      throw new Error(msg);
-    }
-
-    const data = await resp.json();
-    const text = data.choices && data.choices[0] &&
-      data.choices[0].message && data.choices[0].message.content;
+    const text = await callFreeAI(apiKey, [
+      { role: 'system', content: 'You are a JSON API. Output only valid JSON. No explanations, no markdown, no thinking.' },
+      { role: 'user', content: prompt }
+    ], 1024);
     if (!text) throw new Error('Tuščias atsakymas');
 
     let parsed;
-    try { parsed = JSON.parse(text); }
+    try {
+      const jsonMatch = text.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) throw new Error('No JSON found');
+      parsed = JSON.parse(jsonMatch[0]);
+    }
     catch { throw new Error('Nepavyko išanalizuoti JSON: ' + text.substring(0, 120)); }
 
-    if (parsed.wordType) setWordTypeBtns(prefix, parsed.wordType);
-    const fields = ['verbForms', 'transcription', 'lt', 'ltOld', 'example', 'exampleTrans', 'explanation'];
+    // Fill non-example fields immediately
+    const fields = ['verbForms', 'transcription', 'lt', 'ltOld', 'explanation'];
     fields.forEach(f => {
       const el = document.getElementById(prefix + '-' + f);
       if (el && parsed[f] !== undefined) el.value = parsed[f];
     });
 
+    // Per-type example loop: call AI for each type, remove type if no example found
+    const TYPE_LT = { noun: 'Daiktavardis', verb: 'Veiksmažodis', adjective: 'Būdvardis', phrase: 'Posakis', other: 'Kita' };
+    const detectedTypes = wordTypesFromString(parsed.wordType || '').filter(t => TYPE_LT[t]);
+    const validTypes = [];
+    const exEnParts = [], exLtParts = [];
+
+    for (const type of detectedTypes) {
+      btn.textContent = `⏳ ${TYPE_LT[type]}…`;
+      try {
+        let enLine = '', ltLine = '';
+        const fewShot = [
+          { role: 'user', content: 'English word: go, used as: verb' },
+          { role: 'assistant', content: 'She goes to school every day.\nJi kiekvieną dieną eina į mokyklą.' },
+          { role: 'user', content: 'English word: book, used as: noun' },
+          { role: 'assistant', content: 'I left my book on the table.\nPalikau savo knygą ant stalo.' },
+          { role: 'user', content: 'English word: fast, used as: adjective' },
+          { role: 'assistant', content: 'He is a fast runner.\nJis yra greitas bėgikas.' },
+          { role: 'user', content: 'English word: never, used as: verb' },
+          { role: 'assistant', content: 'NONE' },
+          { role: 'user', content: `English word: ${enWord}, used as: ${type}` }
+        ];
+        for (let attempt = 0; attempt < 3 && !enLine; attempt++) {
+          const raw = (await callFreeAI(apiKey, fewShot, 80) || '').trim();
+          if (!raw || /^none/i.test(raw)) break;
+          const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+          enLine = lines[0] || '';
+          ltLine = lines[1] || '';
+          if (/^none/i.test(enLine)) { enLine = ''; break; }
+        }
+        if (!enLine) continue;
+        // Skip duplicate sentences
+        if (exEnParts.some(p => p.replace(/^\w+:\s*/,'') === enLine)) continue;
+        validTypes.push(type);
+        const enPrefix = detectedTypes.length > 1 ? type + ': ' : '';
+        const ltPrefix = detectedTypes.length > 1 ? TYPE_LT[type] + ': ' : '';
+        exEnParts.push(enPrefix + enLine);
+        exLtParts.push(ltPrefix + ltLine);
+      } catch { /* skip type on error */ }
+    }
+
+    // Rebuild wordType: keep 'irregular' only if 'verb' survived, keep other non-TYPE_LT types
+    const otherTypes = wordTypesFromString(parsed.wordType || '').filter(t => !TYPE_LT[t]);
+    const hasVerb = validTypes.includes('verb');
+    const keepIrregular = otherTypes.includes('irregular') && hasVerb;
+    const finalTypes = [...validTypes, ...(keepIrregular ? ['irregular'] : [])];
+    const finalWordType = finalTypes.join(',') || parsed.wordType || '';
+
+    if (parsed.wordType) setWordTypeBtns(prefix, finalWordType);
+    const exEl = document.getElementById(prefix + '-example');
+    const exTrEl = document.getElementById(prefix + '-exampleTrans');
+    if (exEl) exEl.value = exEnParts.join('; ');
+    if (exTrEl) exTrEl.value = exLtParts.join('; ');
+    autoResizeAll();
+
   } catch (e) {
-    alert('Klaida: ' + e.message);
-  } finally {
     btn.disabled = false;
-    btn.textContent = origText;
+    btn.textContent = '⚠️ ' + e.message.substring(0, 40);
+    setTimeout(() => { btn.textContent = origText; }, 4000);
+    return;
   }
+  btn.disabled = false;
+  btn.textContent = origText;
 }
 
 // ═══════════════════════════════════════
@@ -2231,6 +2312,7 @@ function _showGameEditorWithCurrent() {
   document.getElementById('gem-exampleTrans').value = w.exampleTrans || '';
   document.getElementById('gem-explanation').value = w.explanation || '';
   document.getElementById('gem-verbForms').value = w.verbForms || '';
+  autoResizeAll();
   document.getElementById('gem-delete-btn').style.display = 'inline-block';
   document.getElementById('gem-msg').style.display = 'none';
   document.getElementById('game-editor-modal').style.display = 'flex';
@@ -2432,6 +2514,7 @@ function editorLoad(idx) {
   document.getElementById('ef-exampleTrans').value = w.exampleTrans || '';
   document.getElementById('ef-explanation').value = w.explanation || '';
   document.getElementById('ef-verbForms').value = w.verbForms || '';
+  autoResizeAll();
   document.getElementById('editor-delete-btn').style.display = 'inline-block';
   document.getElementById('editor-form').style.display = 'block';
   editorMsg('');
