@@ -1628,20 +1628,12 @@ function updateDashboard() {
 //  QUESTION RENDERING
 // ═══════════════════════════════════════
 function renderQuestion() {
-  // Skip words that don't match the filter; use rule-based detection for instant filtering
+  // Skip words that don't match the filter
   while (currentIdx < queue.length) {
-    const w = words[queue[currentIdx]];
-    if (!w.wordType) {
-      w.wordType = wordTypesToString(detectWordTypes(w));
-      saveWordType(w);
-    }
-    if (wordMatchesFilter(w)) break;
+    if (wordMatchesFilter(words[queue[currentIdx]])) break;
     currentIdx++;
   }
   if (currentIdx >= queue.length) { endSession(); return; }
-
-  // Refine type with AI in the background (non-blocking); updates DB for next time
-  refineWordTypeAI(words[queue[currentIdx]]);
 
   answered = false;
   hintUsed = false;
