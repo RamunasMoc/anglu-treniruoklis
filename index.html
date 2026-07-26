@@ -1075,7 +1075,6 @@ function mergeWordTypes() {
   words.forEach(w => {
     const key = String(w.nr);
     if (store[key]) w.wordType = store[key]; // store is always more up-to-date
-    else if (w.wordType) wtsSet(w.nr, w.wordType); // sync JSON value to store
   });
 }
 
@@ -1101,7 +1100,6 @@ function mergeVerbForms() {
   words.forEach(w => {
     const key = String(w.nr);
     if (store[key]) w.verbForms = store[key];
-    else if (w.verbForms) vfsSet(w.nr, w.verbForms);
   });
 }
 
@@ -1338,8 +1336,8 @@ function verbFormsAreValid(w, parts) {
     (w.en || '').split(/\s+/)[0].toLowerCase();
   const enBase = (w.en || '').replace(/^to\s+/i, '').split(/\s+/)[0].toLowerCase();
   if (base !== enBase) return false;
-  // All three identical → not a verb / hallucination
-  if (base === past && past === pp) return false;
+  // All three identical AND not in known irregular list → likely hallucination
+  if (base === past && past === pp && !IRREGULAR_VERBS.has(base)) return false;
   // Past or PP must be a single word (no spaces) — "stood still", "was ashamed" are not verb forms
   if (past.includes(' ') || pp.includes(' ')) return false;
   // Past or PP starts with an auxiliary → not real verb forms
@@ -2137,7 +2135,6 @@ async function init() {
         words = json;
         mergeWordTypes();
         mergeVerbForms();
-        cleanupStoredTypes();
         setStatus(`✓ Žodynas užkrautas iš words.json — ${words.length} žodžiai`, 'ok');
         document.getElementById('start-btn').disabled = false;
         document.getElementById('weak-btn').disabled = false;
@@ -2151,7 +2148,6 @@ async function init() {
   await loadWordsFromDB();
   mergeWordTypes();
   mergeVerbForms();
-  cleanupStoredTypes();
   await loadScores();
 }
 
