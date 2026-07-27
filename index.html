@@ -401,6 +401,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   <div class="app-header">
     <h1>🇬🇧 Anglų Kalbos Treniruoklis</h1>
     <p>Importuok žodžių sąrašą ir pradėk mokytis</p>
+    <p id="app-version" style="font-size:0.7rem;color:var(--text-dim);margin-top:4px;opacity:0.6;"></p>
   </div>
 
   <div class="card">
@@ -2158,6 +2159,9 @@ async function init() {
 }
 
 init();
+
+const BUILD_DATE = '2026-07-27 14:29';
+document.getElementById('app-version').textContent = 'v ' + BUILD_DATE;
 
 // Restore saved API key
 (function() {
