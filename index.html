@@ -375,7 +375,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       <button type="button" class="btn btn-ghost" style="flex:1;" onclick="gemNewWord()">＋ Naujas</button>
       <button type="button" class="btn btn-ghost" style="flex:1;" onclick="gemClose()">✕ Uždaryti</button>
     </div>
-    <button type="button" class="btn btn-ghost" style="width:100%;margin-top:8px;font-size:0.88rem;" id="gem-ai-btn" onclick="claudeAutofill('gem')">🤖 AI Auto-fill</button>
+    <div style="display:flex;gap:6px;margin-top:8px;">
+      <button type="button" class="btn btn-ghost" style="flex:1;font-size:0.88rem;" id="gem-dict-btn" onclick="dictAutofill('gem')">📖 Auto-fill (žodynas)</button>
+      <button type="button" class="btn btn-ghost" style="flex:1;font-size:0.88rem;" id="gem-ai-btn" onclick="claudeAutofill('gem')">🤖 AI Auto-fill</button>
+    </div>
     <div id="gem-msg" style="margin-top:8px;font-size:0.85rem;display:none;"></div>
   </div>
 </div>
@@ -566,7 +569,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           <button type="button" class="btn btn-ghost" style="flex:1;border-color:var(--danger);color:var(--danger);" id="editor-delete-btn" onclick="editorDelete()">🗑 Ištrinti</button>
           <button type="button" class="btn btn-ghost" style="flex:1;" onclick="editorCancel()">✕ Atšaukti</button>
         </div>
-        <button type="button" class="btn btn-ghost" style="width:100%;margin-top:8px;font-size:0.88rem;" id="ef-ai-btn" onclick="claudeAutofill('ef')">🤖 AI Auto-fill</button>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button type="button" class="btn btn-ghost" style="flex:1;font-size:0.88rem;" id="ef-dict-btn" onclick="dictAutofill('ef')">📖 Auto-fill (žodynas)</button>
+          <button type="button" class="btn btn-ghost" style="flex:1;font-size:0.88rem;" id="ef-ai-btn" onclick="claudeAutofill('ef')">🤖 AI Auto-fill</button>
+        </div>
         <div id="editor-msg" style="margin-top:8px;font-size:0.85rem;display:none;"></div>
       </div>
     </div>
@@ -2166,6 +2172,78 @@ init();
 // ═══════════════════════════════════════
 //  AI AUTO-FILL (OpenRouter)
 // ═══════════════════════════════════════
+async function dictAutofill(prefix) {
+  const enWord = document.getElementById(prefix + '-en').value.trim();
+  if (!enWord) { alert('Pirmiausia įveskite anglišką žodį.'); return; }
+
+  const btn = document.getElementById(prefix + '-dict-btn');
+  const origText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '⏳ Kraunama…';
+
+  try {
+    // 1. Free Dictionary API — transcription, word type, definition, example
+    btn.textContent = '⏳ Žodynas…';
+    const dictRes = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(enWord)}`);
+    if (!dictRes.ok) throw new Error('Žodis nerastas žodyne.');
+    const dictData = await dictRes.json();
+    const entry = dictData[0];
+
+    // Transcription
+    const phonetic = entry.phonetic ||
+      (entry.phonetics || []).find(p => p.text)?.text || '';
+
+    // Word type, definition, example — from first meaning
+    const meaning = (entry.meanings || [])[0];
+    const partOfSpeech = meaning?.partOfSpeech || '';
+    const definition = meaning?.definitions?.[0]?.definition || '';
+    const exampleEn = meaning?.definitions?.[0]?.example || '';
+
+    // Map to app word types
+    const typeMap = { noun: 'noun', verb: 'verb', adjective: 'adjective', adverb: 'other', phrase: 'phrase' };
+    const mappedType = typeMap[partOfSpeech] || 'other';
+
+    // 2. MyMemory — Lithuanian translation of the word
+    btn.textContent = '⏳ Vertimas…';
+    const transRes = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(enWord)}&langpair=en|lt`);
+    const transData = await transRes.json();
+    const ltWord = transData?.responseData?.translatedText || '';
+
+    // 3. MyMemory — Lithuanian translation of the example sentence
+    let exampleLt = '';
+    if (exampleEn) {
+      const exTransRes = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(exampleEn)}&langpair=en|lt`);
+      const exTransData = await exTransRes.json();
+      exampleLt = exTransData?.responseData?.translatedText || '';
+    }
+
+    // Fill fields (only if currently empty)
+    const set = (id, val) => {
+      const el = document.getElementById(prefix + '-' + id);
+      if (el && !el.value.trim() && val) { el.value = val; autoResize(el); }
+    };
+
+    if (phonetic) set('transcription', phonetic);
+    if (ltWord) set('lt', ltWord);
+    if (definition) set('explanation', definition);
+    if (exampleEn) set('example', exampleEn);
+    if (exampleLt) set('exampleTrans', exampleLt);
+    if (mappedType) {
+      const existingType = document.getElementById(prefix + '-wordType-btns')
+        ?.querySelector('.wtype-btn.active')?.dataset?.type;
+      if (!existingType || existingType === 'other') setWordTypeBtns(prefix, mappedType);
+    }
+
+  } catch (e) {
+    btn.textContent = '⚠️ ' + e.message.substring(0, 40);
+    setTimeout(() => { btn.textContent = origText; btn.disabled = false; }, 4000);
+    return;
+  }
+
+  btn.disabled = false;
+  btn.textContent = origText;
+}
+
 async function claudeAutofill(prefix) {
   const enWord = document.getElementById(prefix + '-en').value.trim();
   if (!enWord) { alert('Pirmiausia įveskite anglišką žodį.'); return; }
