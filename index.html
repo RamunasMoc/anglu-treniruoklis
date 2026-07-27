@@ -231,18 +231,17 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   .q-context-text { font-size: 0.92rem; color: var(--text-muted); line-height: 1.45; }
 
   .cmd-row { display: flex; gap: 8px; margin-top: 10px; }
-  .btn-cmd-skip {
-    flex: 1; padding: 9px 14px; border-radius: var(--radius-sm); border: 1px solid var(--warn);
-    background: rgba(243,156,18,0.08); color: var(--warn); cursor: pointer; font-size: 0.88rem;
-    font-weight: 600; transition: all 0.2s;
+  .btn-cmd {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; padding: 8px 6px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text-muted); cursor: pointer; transition: all 0.2s;
   }
-  .btn-cmd-skip:hover { background: rgba(243,156,18,0.18); }
-  .btn-cmd-stop {
-    flex: 1; padding: 9px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border);
-    background: transparent; color: var(--text-muted); cursor: pointer; font-size: 0.88rem;
-    font-weight: 600; transition: all 0.2s;
-  }
-  .btn-cmd-stop:hover { border-color: var(--error); color: var(--error); }
+  .btn-cmd .cmd-icon { font-size: 1.2rem; line-height: 1; }
+  .btn-cmd .cmd-label { font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+  .btn-cmd:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+  .btn-cmd-skip { border-color: var(--warn); color: var(--warn); background: rgba(243,156,18,0.08); }
+  .btn-cmd-skip:hover { background: rgba(243,156,18,0.18); border-color: var(--warn); color: var(--warn); }
+  .btn-cmd-stop:hover { border-color: var(--error); color: var(--error); background: rgba(231,76,60,0.1); }
 
   /* ── FEEDBACK ── */
   .feedback-panel {
@@ -400,37 +399,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 <div id="screen-setup" class="screen active">
   <div class="app-header">
     <h1>🇬🇧 Anglų Kalbos Treniruoklis</h1>
-    <p>Importuok žodžių sąrašą ir pradėk mokytis</p>
-    <p id="app-version" style="font-size:0.7rem;color:var(--text-dim);margin-top:4px;opacity:0.6;"></p>
+    <p>Mokykis anglų žodžius ir sek savo pažangą</p>
+    <p id="app-version" style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;"></p>
   </div>
 
   <div class="card">
-    <h2>1. Įkelk žodžių failą</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-      <label id="json-label" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-        background:var(--accent-glow);border:2px solid var(--accent);border-radius:var(--radius);
-        padding:18px 10px;cursor:pointer;text-align:center;transition:all .2s;"
-        >
-        <input type="file" id="json-input" accept=".json" style="display:none;">
-        <span style="font-size:1.6rem;">📦</span>
-        <span style="font-weight:700;color:var(--accent);font-size:0.9rem;">words.json</span>
-        <span style="font-size:0.75rem;color:var(--text-muted);">Rekomenduojama</span>
-      </label>
-      <label id="file-label" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-        background:var(--surface2);border:2px solid var(--border);border-radius:var(--radius);
-        padding:18px 10px;cursor:pointer;text-align:center;transition:all .2s;"
-        >
-        <input type="file" id="file-input" accept=".xlsx,.xls,.csv" style="display:none;">
-        <span style="font-size:1.6rem;">📊</span>
-        <span style="font-weight:700;font-size:0.9rem;">Excel / CSV</span>
-        <span style="font-size:0.75rem;color:var(--text-muted);">Naujo sąrašo importas</span>
-      </label>
-    </div>
-    <div id="file-status"></div>
-  </div>
-
-  <div class="card">
-    <h2>2. Pasirink režimą</h2>
+    <h2>Pasirink režimą</h2>
     <div class="mode-grid">
       <button class="mode-btn selected" data-mode="en-lt" onclick="selectMode('en-lt')">
         <div class="mode-icon">🇬🇧→🇱🇹</div>
@@ -446,32 +420,39 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   </div>
 
   <div class="card">
-    <h2>3. Papildomos nuostatos</h2>
-    <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
-      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-        <input type="checkbox" id="opt-shuffle" checked style="accent-color:var(--accent);width:16px;height:16px;">
-        <span>Maišyti žodžių tvarką</span>
-      </label>
-      <label style="display:flex;align-items:center;gap:8px;">
-        <span style="color:var(--text-muted);">Žodžių kiekis:</span>
-        <input id="opt-limit" type="number" min="1" max="9999" placeholder="Visi"
-          style="width:80px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);font-size:0.95rem;outline:none;">
-      </label>
-      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-        <input type="checkbox" id="opt-sr" style="accent-color:var(--accent);width:16px;height:16px;">
-        <span>Spaced Repetition</span>
-      </label>
+    <h2>Papildomos nuostatos</h2>
+    <div class="mode-grid" style="grid-template-columns:1fr 1fr 1fr;">
+      <input type="checkbox" id="opt-shuffle" checked style="display:none;">
+      <button type="button" class="mode-btn selected" id="opt-shuffle-btn" onclick="document.getElementById('opt-shuffle').checked=!document.getElementById('opt-shuffle').checked;this.classList.toggle('selected',document.getElementById('opt-shuffle').checked);">
+        <div class="mode-icon">🔀</div>
+        <div class="mode-label">Maišyti</div>
+        <div class="mode-desc">Atsitiktinė žodžių tvarka</div>
+      </button>
+      <input type="checkbox" id="opt-sr" style="display:none;">
+      <button type="button" class="mode-btn" id="opt-sr-btn" onclick="document.getElementById('opt-sr').checked=!document.getElementById('opt-sr').checked;this.classList.toggle('selected',document.getElementById('opt-sr').checked);">
+        <div class="mode-icon">📈</div>
+        <div class="mode-label">Dažniau — sunkesnius</div>
+        <div class="mode-desc">Sudėtingi žodžiai rodomi dažniau</div>
+      </button>
+      <div class="mode-btn" style="cursor:default;">
+        <div class="mode-icon">🔢</div>
+        <div class="mode-label">Žodžių kiekis</div>
+        <div class="mode-desc">
+          <input id="opt-limit" type="number" min="1" max="9999" placeholder="Visi"
+            style="width:70px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:4px 8px;color:var(--text);font-size:0.88rem;outline:none;text-align:center;margin-top:4px;">
+        </div>
+      </div>
     </div>
   </div>
 
   <div id="progress-bar-section" style="display:none;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:4px;"></div>
 
   <div style="display:flex;gap:10px;flex-wrap:wrap;">
-    <button class="btn btn-primary" style="flex:1;" id="start-btn" onclick="startSession()" disabled>
-      ▶ Pradėti testą
-    </button>
     <button class="btn btn-ghost" style="flex:1;border-color:var(--danger);color:var(--danger);" id="weak-btn" onclick="startWeakSession()" disabled>
       ⚡ Treniruoti klaidas
+    </button>
+    <button class="btn btn-primary" style="flex:1;" id="start-btn" onclick="startSession()" disabled>
+      ▶ Pradėti testą
     </button>
   </div>
   <div id="weak-alert" style="display:none;margin-top:8px;padding:10px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);font-size:0.85rem;color:var(--text-muted);">
@@ -493,6 +474,29 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           oninput="localStorage.setItem('claudeApiKey', this.value)">
         <button type="button" class="btn btn-ghost" style="font-size:0.78rem;padding:4px 10px;white-space:nowrap;" onclick="document.getElementById('claude-api-key').type=document.getElementById('claude-api-key').type==='password'?'text':'password'">👁</button>
       </div>
+    </div>
+
+    <div id="import-section" style="margin-bottom:14px;">
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;">📂 Įkelti žodžių failą</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+        <label id="json-label" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+          background:var(--accent-glow);border:2px solid var(--accent);border-radius:var(--radius);
+          padding:14px 10px;cursor:pointer;text-align:center;transition:all .2s;">
+          <input type="file" id="json-input" accept=".json" style="display:none;">
+          <span style="font-size:1.4rem;">📦</span>
+          <span style="font-weight:700;color:var(--accent);font-size:0.88rem;">words.json</span>
+          <span style="font-size:0.72rem;color:var(--text-muted);">Rekomenduojama</span>
+        </label>
+        <label id="file-label" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+          background:var(--surface2);border:2px solid var(--border);border-radius:var(--radius);
+          padding:14px 10px;cursor:pointer;text-align:center;transition:all .2s;">
+          <input type="file" id="file-input" accept=".xlsx,.xls,.csv" style="display:none;">
+          <span style="font-size:1.4rem;">📊</span>
+          <span style="font-weight:700;font-size:0.88rem;">Excel / CSV</span>
+          <span style="font-size:0.72rem;color:var(--text-muted);">Naujo sąrašo importas</span>
+        </label>
+      </div>
+      <div id="file-status"></div>
     </div>
 
     <div id="export-section">
@@ -629,6 +633,23 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     </div>
   </div>
 
+  <!-- Filter bar -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;margin-bottom:10px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+      <span style="font-size:0.75rem;color:var(--text-dim);">Filtras:</span>
+      <span id="game-filter-count" style="font-size:0.75rem;color:var(--text-muted);"></span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;" id="game-type-filter-btns">
+      <button class="type-filter-btn selected" data-type="all" onclick="selectTypeFilter('all')">📚 Visi</button>
+      <button class="type-filter-btn" data-type="noun" onclick="selectTypeFilter('noun')">🏷 Daiktavardžiai</button>
+      <button class="type-filter-btn" data-type="verb" onclick="selectTypeFilter('verb')">⚡ Veiksmažodžiai</button>
+      <button class="type-filter-btn" data-type="irregular" onclick="selectTypeFilter('irregular')">🔀 Netaisyklingi</button>
+      <button class="type-filter-btn" data-type="adjective" onclick="selectTypeFilter('adjective')">🎨 Būdvardžiai</button>
+      <button class="type-filter-btn" data-type="phrase" onclick="selectTypeFilter('phrase')">💬 Frazės</button>
+      <button class="type-filter-btn" data-type="other" onclick="selectTypeFilter('other')">🔹 Kita</button>
+    </div>
+  </div>
+
   <!-- Question -->
   <div class="question-card">
     <div class="q-meta">
@@ -647,25 +668,18 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       <button type="button" class="btn btn-primary" id="submit-btn" onclick="submitAnswer()">Tikrinti</button>
     </div>
     <div class="cmd-row">
-      <button type="button" class="btn btn-cmd-skip" onclick="skipWord()">⏭ Praleisti</button>
-      <button type="button" class="btn btn-ghost" id="hint-btn" onclick="hintWord()" title="Atskleisti raidę">💡</button>
-      <button type="button" class="btn btn-cmd-stop" onclick="endSession()">⏹ Baigti testą</button>
-      <button type="button" class="btn btn-ghost" id="game-editor-btn" style="display:inline-block;padding:0 10px;font-size:1rem;" title="Redaguoti žodį" onclick="openGameEditor()">✏️</button>
-    </div>
-    <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-        <span style="font-size:0.75rem;color:var(--text-dim);">Filtras:</span>
-        <span id="game-filter-count" style="font-size:0.75rem;color:var(--text-muted);"></span>
-      </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="game-type-filter-btns">
-        <button class="type-filter-btn selected" data-type="all" onclick="selectTypeFilter('all')">📚 Visi</button>
-        <button class="type-filter-btn" data-type="noun" onclick="selectTypeFilter('noun')">🏷 Daiktavardžiai</button>
-        <button class="type-filter-btn" data-type="verb" onclick="selectTypeFilter('verb')">⚡ Veiksmažodžiai</button>
-        <button class="type-filter-btn" data-type="irregular" onclick="selectTypeFilter('irregular')">🔀 Netaisyklingi</button>
-        <button class="type-filter-btn" data-type="adjective" onclick="selectTypeFilter('adjective')">🎨 Būdvardžiai</button>
-        <button class="type-filter-btn" data-type="phrase" onclick="selectTypeFilter('phrase')">💬 Frazės</button>
-        <button class="type-filter-btn" data-type="other" onclick="selectTypeFilter('other')">🔹 Kita</button>
-      </div>
+      <button type="button" class="btn-cmd" id="hint-btn" onclick="hintWord()" title="Atskleisti raidę">
+        <span class="cmd-icon">💡</span><span class="cmd-label">Užuomina</span>
+      </button>
+      <button type="button" class="btn-cmd btn-cmd-skip" onclick="skipWord()">
+        <span class="cmd-icon">⏭</span><span class="cmd-label">Praleisti</span>
+      </button>
+      <button type="button" class="btn-cmd" id="game-editor-btn" style="display:inline-block;" title="Redaguoti žodį" onclick="openGameEditor()">
+        <span class="cmd-icon">✏️</span><span class="cmd-label">Redaguoti</span>
+      </button>
+      <button type="button" class="btn-cmd btn-cmd-stop" onclick="endSession()">
+        <span class="cmd-icon">⏹</span><span class="cmd-label">Baigti testą</span>
+      </button>
     </div>
   </div>
 
@@ -868,7 +882,10 @@ function renderProgressBar() {
 
   bar.style.display = 'block';
   bar.innerHTML = `
-    <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:6px;font-weight:600;">📊 Žodžių pažanga</div>
+    <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+      <span style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">📊 Žodžių pažanga</span>
+      <span style="font-size:0.78rem;color:var(--text-muted);">Iš viso: <b>${total}</b></span>
+    </div>
     <div style="display:flex;height:14px;border-radius:7px;overflow:hidden;gap:1px;">
       <div style="flex:${pGood};background:#22c55e;min-width:${good?2:0}px;" title="Gerai žinomi: ${good}"></div>
       <div style="flex:${pLearn};background:#eab308;min-width:${learning?2:0}px;" title="Mokosi: ${learning}"></div>
@@ -1854,6 +1871,14 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && answered) {
     e.preventDefault();
     nextWord();
+    return;
+  }
+  if (e.key === 'Enter') {
+    const homeScreen = document.getElementById('screen-home');
+    if (homeScreen && homeScreen.classList.contains('active')) {
+      const btn = document.getElementById('start-btn');
+      if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+    }
   }
 });
 
@@ -2160,7 +2185,7 @@ async function init() {
 
 init();
 
-const BUILD_DATE = '2026-07-27 14:29';
+const BUILD_DATE = '2026-07-27 15:16';
 document.getElementById('app-version').textContent = 'v ' + BUILD_DATE;
 
 // Restore saved API key
